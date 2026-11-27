@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="lv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Felt21 · Blackjack</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="shell topbar-inner">
+            <div class="wordmark"><span class="mark" aria-hidden="true">♠</span>FELT<span class="brand-number">21</span></div>
+            <button class="rules-link" id="rules-open" type="button" aria-haspopup="dialog">Noteikumi <span aria-hidden="true">↗</span></button>
+        </div>
+    </header>
+
+    <main class="shell">
+        <div class="intro">
+            <div>
+                <h1>Blackjack<span>.</span></h1>
+                <p>Spēlē pret dīleri un pārbaudi savus lēmumus ar Felt21 botu.</p>
+            </div>
+            <div class="round-marker"><span>Raunds</span><strong id="round-number">01</strong></div>
+        </div>
+
+        <div class="game-layout">
+            <section class="game" aria-label="Spēles galds">
+                <div class="felt">
+                    <div class="oval" aria-hidden="true"></div>
+                    <div class="dealer-area">
+                        <div class="hand-heading">
+                            <h2>Dīleris</h2>
+                            <span class="total" id="dealer-total" hidden></span>
+                        </div>
+                        <div class="cards" id="dealer-cards" role="group" aria-label="Dīlera kārtis"></div>
+                    </div>
+                    <div class="table-status" role="status">
+                        <strong id="status-title">Likmes laiks</strong>
+                        <span id="status-detail">Izvēlies likmi, lai saņemtu kārtis.</span>
+                    </div>
+                    <div class="player-area" id="player-hands" role="group" aria-label="Tavas kārtis"></div>
+                    <div class="table-rule" aria-hidden="true">Blackjack 3:2 <span>·</span> Dīleris apstājas pie 17</div>
+                </div>
+                <div id="actions" class="actions" role="group" aria-label="Gājieni">
+                    <button type="button" data-action="HIT" disabled>Ņemt <kbd>H</kbd></button>
+                    <button type="button" data-action="STAND" disabled>Stāties <kbd>S</kbd></button>
+                    <button type="button" data-action="DOUBLE" disabled>Dubultot <kbd>D</kbd></button>
+                    <button type="button" data-action="SPLIT" disabled>Dalīt <kbd>P</kbd></button>
+                </div>
+            </section>
+
+            <aside class="side" aria-label="Žetoni un likmes">
+                <section class="wallet">
+                    <div class="wallet-top">
+                        <div>
+                            <h2>Žetonu atlikums</h2>
+                            <div class="balance" id="balance">1 000</div>
+                        </div>
+                        <div class="chip-icon" aria-hidden="true"><i></i></div>
+                    </div>
+                    <div class="shoe-readout">
+                        <span>Kārtis kurpē</span>
+                        <strong id="shoe-count">208 / 208</strong>
+                    </div>
+                    <div class="shoe-track"><div id="shoe-fill"></div></div>
+                </section>
+
+                <section class="bet-panel">
+                    <div class="bet-heading">
+                        <h2 id="bet-heading">Tava likme</h2>
+                        <span id="bet-range">10–200</span>
+                    </div>
+                    <div class="presets" id="presets" aria-label="Ātrās likmes">
+                        <button type="button" data-bet="10" aria-pressed="true">10</button>
+                        <button type="button" data-bet="25" aria-pressed="false">25</button>
+                        <button type="button" data-bet="50" aria-pressed="false">50</button>
+                        <button type="button" data-bet="100" aria-pressed="false">100</button>
+                    </div>
+                    <div class="bet-stepper">
+                        <button id="bet-less" type="button" aria-label="Samazināt likmi par 5">−</button>
+                        <input id="bet" type="number" min="10" max="200" step="1" value="10" inputmode="numeric" aria-label="Likme žetonos">
+                        <button id="bet-more" type="button" aria-label="Palielināt likmi par 5">+</button>
+                    </div>
+                    <button type="button" class="primary" id="deal" disabled>Dalīt kārtis <span aria-hidden="true">→</span></button>
+                </section>
+
+                <section class="coach">
+                    <div class="coach-top">
+                        <div><span class="coach-dot" aria-hidden="true"></span><h2>Felt21 bots</h2></div>
+                        <button type="button" id="hint" disabled>Ieteikt</button>
+                    </div>
+                    <p id="hint-text" aria-live="polite">Jautā par likmi vai nākamo gājienu.</p>
+                </section>
+                <button type="button" class="reset-link" id="reset-open" aria-haspopup="dialog">Sākt spēli no jauna</button>
+            </aside>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+    </main>
+
+    <dialog id="rules-dialog" aria-labelledby="rules-title">
+        <div class="dialog-heading">
+            <h2 id="rules-title">Galda noteikumi</h2>
+            <form method="dialog"><button class="close" aria-label="Aizvērt noteikumus" autofocus>×</button></form>
+        </div>
+        <p>Centies pārspēt dīleri, nepārsniedzot 21. Dūzis dod 1 vai 11 punktus, figūras dod 10.</p>
+        <dl>
+            <dt>Dīleris</dt><dd>Velk līdz 17 un apstājas arī pie 17 ar dūzi, kas skaitīts kā 11.</dd>
+            <dt>Izmaksa</dt><dd>Uzvara maksā 1:1, Blackjack ar pirmajām divām kārtīm 3:2. Neizšķirtā likmi atgūsti.</dd>
+            <dt>Dubultot</dt><dd>Dubulto likmi, saņem vienu kārti un beidz gājienu.</dd>
+            <dt>Dalīt</dt><dd>Sadali divas vienas vērtības kārtis divās rokās ar vienādām likmēm. Dūžiem katrai rokai pienākas viena kārts.</dd>
+            <dt>Kurpe</dt><dd>Četras kavas sajauc no jauna starp raundiem, kad izspēlēti vismaz 75% kāršu.</dd>
+        </dl>
+    </dialog>
+    <dialog id="reset-dialog" aria-labelledby="reset-title">
+        <h2 id="reset-title">Sākt no jauna?</h2>
+        <p>Sāksi ar 1 000 žetoniem un tikko sajauktām kārtīm.</p>
+        <form class="dialog-actions" method="dialog">
+            <button value="cancel" autofocus>Atcelt</button>
+            <button value="reset" class="primary">Sākt no jauna</button>
+        </form>
+    </dialog>
+</body>
+</html>
