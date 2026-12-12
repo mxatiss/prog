@@ -1,0 +1,7 @@
+datasets
+joblib
+matplotlib>=3.5
+numpy
+pandas
+pyarrow
+scikit-learn

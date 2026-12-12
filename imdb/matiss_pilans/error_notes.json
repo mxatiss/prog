@@ -1,0 +1,5 @@
+{
+  "4b5c1dfb8411eb7204af8aede34034613a45e6c05aebb608b9dc97810d161c83": "Atsauksme slavē Mikija Rūrka sniegumu citās filmās un apspriež autora agrākos darbus. Vārdi wonderful, powerful un enjoyable nosvēra prognozi pozitīvā virzienā. TF–IDF pazīmes nepasaka, uz kuru filmu attiecas uzslava.",
+  "683617c3b51376da88b706714dba5fd473aaf84d34b97ed968cedf05a3ecd0fb": "Tekstā ir nepārprotama uzslava, piemēram, the best, is great un masterpiece. Tā konfliktē ar datu kopas negatīvo etiķeti. Iespējama ironija vai etiķetes un teksta neatbilstība, ko no vārdu svariem vien nevar apstiprināt.",
+  "227927d8f7e94fb03affd27646110537f75ba9b725bf24bfc3e787bc6160b0b5": "Atsauksmē par Laurel un Hardy filmu ir daudz kritikas par sižetu, tostarp the worst, pointless un unfortunately. Šie signāli būtiski nosvēra prognozi negatīvajā virzienā, kaut arī datu kopas etiķete ir pozitīva."
+}

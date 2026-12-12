@@ -1,0 +1,195 @@
+{
+  "experiments": [
+    {
+      "name": "Bāze",
+      "accuracy": 0.8858,
+      "f1": 0.8863229145928728
+    },
+    {
+      "name": "Vārdu pāri",
+      "accuracy": 0.8968,
+      "f1": 0.8976596588655296
+    },
+    {
+      "name": "Plašāka vārdnīca",
+      "accuracy": 0.8986,
+      "f1": 0.8993448481238833
+    },
+    {
+      "name": "Stopvārdi",
+      "accuracy": 0.8928,
+      "f1": 0.8940711462450592
+    },
+    {
+      "name": "Naive Bayes",
+      "accuracy": 0.8772,
+      "f1": 0.8766572920851747
+    }
+  ],
+  "winner": "Plašāka vārdnīca",
+  "baseline_test": {
+    "accuracy": 0.88544,
+    "f1": 0.884998393832316
+  },
+  "final_test": {
+    "accuracy": 0.90628,
+    "f1": 0.9064035473175408
+  },
+  "train": 25000,
+  "test": 25000,
+  "examples": [
+    {
+      "label": 1,
+      "raw": "One of America's most brilliant film directors was without question Elia Kazan. His directorial genius was not particularly suited to",
+      "clean": "one of america's most brilliant film directors was without question elia kazan. his directorial genius was not particularly suited to"
+    },
+    {
+      "label": 0,
+      "raw": "In the unlikely case that some aspiring directors are reading these comments, I'd like to offer some advice (free of",
+      "clean": "in the unlikely case that some aspiring directors are reading these comments, i'd like to offer some advice (free of"
+    },
+    {
+      "label": 1,
+      "raw": "I am surprised at IMDb's low rating of this movie. With all due respect, its low rating is representative of",
+      "clean": "i am surprised at imdb's low rating of this movie. with all due respect, its low rating is representative of"
+    },
+    {
+      "label": 0,
+      "raw": "It's amazing to see how Nikhil Advani manages to attract people to the theater till the very day of the",
+      "clean": "it's amazing to see how nikhil advani manages to attract people to the theater till the very day of the"
+    },
+    {
+      "label": 0,
+      "raw": "Expecting a combination of scifi and period film about Ada Lovelace, Charles Babbage, the history of computers, etc, I was",
+      "clean": "expecting a combination of scifi and period film about ada lovelace, charles babbage, the history of computers, etc, i was"
+    }
+  ],
+  "errors": [
+    {
+      "index": 8244,
+      "actual": 0,
+      "predicted": 1,
+      "confidence": 0.9944876478898218,
+      "terms": [
+        [
+          "wonderful",
+          0.34312088730815055
+        ],
+        [
+          "powerful",
+          0.19386373462357548
+        ],
+        [
+          "love",
+          0.17062779411349996
+        ],
+        [
+          "no",
+          -0.16958081587573556
+        ],
+        [
+          "enjoyable",
+          0.16165250813841311
+        ],
+        [
+          "leonard",
+          -0.15936248092357902
+        ],
+        [
+          "also",
+          0.1415522815816941
+        ],
+        [
+          "incredible",
+          0.13833502181146826
+        ]
+      ],
+      "words": "<mark class=\"negative\" style=\"--strength:0.072\">mickey</mark> <mark class=\"positive\" style=\"--strength:0.008\">rourke</mark> <mark class=\"positive\" style=\"--strength:0.020\">hunts</mark> <mark class=\"negative\" style=\"--strength:0.093\">diane</mark> <mark class=\"negative\" style=\"--strength:0.106\">lane</mark> <mark class=\"positive\" style=\"--strength:0.008\">in</mark> <mark class=\"positive\" style=\"--strength:0.064\">elmore</mark> <mark class=\"negative\" style=\"--strength:0.319\">leonard</mark> <mark class=\"negative\" style=\"--strength:0.000\">s</mark> <mark class=\"negative\" style=\"--strength:0.000\">killshot</mark> <mark class=\"positive\" style=\"--strength:0.334\">it</mark> <mark class=\"negative\" style=\"--strength:0.146\">is</mark> <mark class=\"negative\" style=\"--strength:0.025\">not</mark> <mark class=\"negative\" style=\"--strength:0.052\">like</mark> <mark class=\"negative\" style=\"--strength:0.072\">mickey</mark> <mark class=\"positive\" style=\"--strength:0.008\">rourke</mark> <mark class=\"positive\" style=\"--strength:0.033\">ever</mark> <mark class=\"positive\" style=\"--strength:0.005\">really</mark> <mark class=\"positive\" style=\"--strength:0.009\">disappeared</mark> <mark class=\"positive\" style=\"--strength:0.007\">he</mark> <mark class=\"positive\" style=\"--strength:0.043\">has</mark> <mark class=\"negative\" style=\"--strength:0.066\">had</mark> <mark class=\"negative\" style=\"--strength:0.000\">a</mark> <mark class=\"positive\" style=\"--strength:0.005\">steady</mark> <mark class=\"negative\" style=\"--strength:0.148\">string</mark>",
+      "review_id": "4b5c1dfb8411eb7204af8aede34034613a45e6c05aebb608b9dc97810d161c83"
+    },
+    {
+      "index": 6057,
+      "actual": 0,
+      "predicted": 1,
+      "confidence": 0.9926083389310545,
+      "terms": [
+        [
+          "great",
+          0.5780626510501226
+        ],
+        [
+          "is great",
+          0.4128221541796604
+        ],
+        [
+          "the best",
+          0.40928243626989225
+        ],
+        [
+          "definitely",
+          0.3619257660773157
+        ],
+        [
+          "masterpiece",
+          0.34976310727028
+        ],
+        [
+          "best",
+          0.3415290049293212
+        ],
+        [
+          "well done",
+          0.2771700254840178
+        ],
+        [
+          "one of",
+          0.25936242799344683
+        ]
+      ],
+      "words": "<mark class=\"positive\" style=\"--strength:0.229\">this</mark> <mark class=\"positive\" style=\"--strength:0.267\">is</mark> <mark class=\"positive\" style=\"--strength:0.612\">definitely</mark> <mark class=\"positive\" style=\"--strength:0.494\">one</mark> <mark class=\"negative\" style=\"--strength:0.120\">of</mark> <mark class=\"positive\" style=\"--strength:0.620\">the</mark> <mark class=\"positive\" style=\"--strength:0.620\">best</mark> <mark class=\"positive\" style=\"--strength:0.620\">kung</mark> <mark class=\"positive\" style=\"--strength:0.130\">fu</mark> <mark class=\"positive\" style=\"--strength:0.065\">movies</mark> <mark class=\"negative\" style=\"--strength:0.094\">in</mark> <mark class=\"negative\" style=\"--strength:0.036\">the</mark> <mark class=\"positive\" style=\"--strength:0.177\">history</mark> <mark class=\"negative\" style=\"--strength:0.142\">of</mark> <mark class=\"positive\" style=\"--strength:0.307\">cinema</mark> <mark class=\"negative\" style=\"--strength:0.171\">the</mark> <mark class=\"negative\" style=\"--strength:0.110\">screenplay</mark> <mark class=\"negative\" style=\"--strength:0.009\">is</mark> <mark class=\"positive\" style=\"--strength:0.104\">really</mark> <mark class=\"positive\" style=\"--strength:0.620\">well</mark> <mark class=\"positive\" style=\"--strength:0.096\">done</mark> <mark class=\"positive\" style=\"--strength:0.330\">which</mark> <mark class=\"negative\" style=\"--strength:0.278\">is</mark> <mark class=\"negative\" style=\"--strength:0.284\">not</mark> <mark class=\"positive\" style=\"--strength:0.437\">often</mark>",
+      "review_id": "683617c3b51376da88b706714dba5fd473aaf84d34b97ed968cedf05a3ecd0fb"
+    },
+    {
+      "index": 22926,
+      "actual": 1,
+      "predicted": 0,
+      "confidence": 0.9922980927345554,
+      "terms": [
+        [
+          "worst",
+          -0.41115941419964225
+        ],
+        [
+          "the worst",
+          -0.33843544605795
+        ],
+        [
+          "plot",
+          -0.27892908750181394
+        ],
+        [
+          "unfortunately",
+          -0.24896258146431224
+        ],
+        [
+          "pointless",
+          -0.24020366756896963
+        ],
+        [
+          "just",
+          -0.18798864739903257
+        ],
+        [
+          "love this",
+          0.1866297270829285
+        ],
+        [
+          "unconvincing",
+          -0.16923220535382172
+        ]
+      ],
+      "words": "<mark class=\"negative\" style=\"--strength:0.133\">this</mark> <mark class=\"negative\" style=\"--strength:0.208\">was</mark> <mark class=\"negative\" style=\"--strength:0.305\">laurel</mark> <mark class=\"positive\" style=\"--strength:0.054\">and</mark> <mark class=\"negative\" style=\"--strength:0.042\">hardy</mark> <mark class=\"negative\" style=\"--strength:0.000\">s</mark> <mark class=\"positive\" style=\"--strength:0.066\">last</mark> <mark class=\"positive\" style=\"--strength:0.094\">silent</mark> <mark class=\"positive\" style=\"--strength:0.191\">film</mark> <mark class=\"negative\" style=\"--strength:0.051\">for</mark> <mark class=\"negative\" style=\"--strength:0.008\">roach</mark> <mark class=\"positive\" style=\"--strength:0.154\">studios</mark> <mark class=\"negative\" style=\"--strength:0.130\">however</mark> <mark class=\"positive\" style=\"--strength:0.055\">since</mark> <mark class=\"negative\" style=\"--strength:0.132\">the</mark> <mark class=\"negative\" style=\"--strength:0.072\">public</mark> <mark class=\"negative\" style=\"--strength:0.093\">had</mark> <mark class=\"negative\" style=\"--strength:0.000\">a</mark> <mark class=\"positive\" style=\"--strength:0.059\">real</mark> <mark class=\"negative\" style=\"--strength:0.070\">thirst</mark> <mark class=\"negative\" style=\"--strength:0.051\">for</mark> <mark class=\"positive\" style=\"--strength:0.008\">talkies</mark> <mark class=\"negative\" style=\"--strength:0.120\">this</mark> <mark class=\"negative\" style=\"--strength:0.132\">same</mark> <mark class=\"positive\" style=\"--strength:0.057\">short</mark>",
+      "review_id": "227927d8f7e94fb03affd27646110537f75ba9b725bf24bfc3e787bc6160b0b5"
+    }
+  ]
+}

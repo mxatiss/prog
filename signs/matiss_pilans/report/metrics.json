@@ -1,0 +1,27 @@
+{
+  "accuracy": 0.9846397466349961,
+  "macro_f1": 0.97193091815971,
+  "test_count": 12630,
+  "errors": [
+    {
+      "index": 7330,
+      "actual": 7,
+      "predicted": 8,
+      "confidence": 0.9994321465492249
+    },
+    {
+      "index": 2494,
+      "actual": 2,
+      "predicted": 1,
+      "confidence": 0.999240517616272
+    },
+    {
+      "index": 2054,
+      "actual": 18,
+      "predicted": 26,
+      "confidence": 0.99904865026474
+    }
+  ],
+  "confusion_pairs": "Bīstams pagrieziens pa kreisi → Slidens ceļš (24), Nelīdzens ceļš → Ceļa darbi (14), 60 km/h → 80 km/h (10)",
+  "selected_epoch": 12
+}
